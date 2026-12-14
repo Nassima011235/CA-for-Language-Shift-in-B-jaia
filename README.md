@@ -93,6 +93,5 @@ These percentages represent the proportions of the four model states used to ini
 
 ## Requirements and Environment
 
-The codes are written in Python and use NumPy and Matplotlib for numerical computations and visualisation.
+The codes are written in Python and use NumPy, Matplotlib and pygame for numerical computations and visualisation.
 
-The code was primarily developed and tested using **Spyder**. The versions available in this repository are provided for reproducibility and may be adapted to other Python environments.
