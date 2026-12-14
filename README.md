@@ -36,9 +36,9 @@ For each cell, two neighbourhood sums are computed:
 
 Since each coefficient is either 0 or 1,
 
-\[
+'
 0 \leq \Sigma_0,\Sigma_1 \leq 9.
-\]
+'
 
 Two parameters control the linguistic dynamics:
 
