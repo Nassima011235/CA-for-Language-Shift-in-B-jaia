@@ -1,18 +1,12 @@
-
 # Cellular Automaton Model for Language Shift in Béjaïa
 
-This repository contains a Python implementation of a two-dimensional
-cellular automaton designed to model language shift in Béjaïa, Algeria.
+This repository contains a Python implementation of a two-dimensional cellular automaton designed to model language shift in Béjaïa, Algeria.
 
 ## Overview
 
-Language shift is influenced by various social and contextual factors,
-including interactions within an individual's immediate social environment.
-Cellular automata provide a natural framework for modeling such local
-interactions.
+Language shift is influenced by various social and contextual factors, including interactions within an individual's immediate social environment. Cellular automata provide a natural framework for modelling such local interactions.
 
-The model considers four linguistic states. Each cell represents an
-individual and is characterized by a pair `(m,n)`, where:
+The model considers four linguistic states. Each cell represents an individual and is characterized by a pair `(m,n)`, where:
 
 - `m` indicates the primary language:
   - `m = 0`: Amazigh
@@ -31,63 +25,62 @@ Thus, the four possible states are:
 | `10` | Algerian Arabic | French | 2 |
 | `11` | Algerian Arabic | English | 3 |
 
-
-
 ## Cellular Automaton
 
-The automaton is defined on a two-dimensional grid using the Moore
-neighborhood of order 1. Each cell therefore interacts with its eight
-neighbors and itself, giving a total of nine cells.
+The automaton is defined on a two-dimensional grid using the Moore neighbourhood of order 1. Each cell interacts with its eight neighbours and itself, giving a total of nine cells.
 
-For each cell, two neighborhood sums are computed:
+For each cell, two neighbourhood sums are computed:
 
-- `Σ₀`: the sum of the coefficients corresponding to `m`;
-- `Σ₁`: the sum of the coefficients corresponding to `n`.
+- `Σ₀`: the sum of the coefficients corresponding to `n`;
+- `Σ₁`: the sum of the coefficients corresponding to `m`.
 
 Since each coefficient is either 0 or 1,
 
-$$
-0 \leq \Sigma_0, \Sigma_1 \leq 9.
-$$
+\[
+0 \leq \Sigma_0,\Sigma_1 \leq 9.
+\]
 
-Two parameters control the linguistic pressure:
+Two parameters control the linguistic dynamics:
 
-- `P_z`: pressure toward maintaining/using Amazigh;
-- `P_e`: pressure toward maintaining/using French.
+- `P_z`: threshold associated with the primary-language component;
+- `P_f`: threshold associated with the secondary-language component.
 
-Both parameters satisfy
+Both parameters take values in
 
-$$
-0 <= P_z,P_e \leq 9.
-$$
+\[
+P_z,P_f\in\{0,1,\ldots,9\}.
+\]
 
-## Transition Rule
+## Numerical Experiments
 
-The update of a cell is determined by the two neighborhood sums.
+The repository includes three types of Python codes:
 
-For the first component `m`, if
+### 1. Cellular Automaton Simulation
 
-$$
-\Sigma_0 \geq P_z,
-$$
+The main simulation code implements the cellular automaton and allows the user to study the spatial evolution of the four linguistic states for different parameter values.
 
-then `m` becomes `1`. Otherwise, it remains unchanged.
+### 2. Parameter Sensitivity Analysis
 
-Similarly, for the second component `n`, if
+A dedicated Python code performs a two-parameter sensitivity analysis by varying \(P_z\) and \(P_f\) independently over the set \(\{0,1,\ldots,9\}\).
 
-$$
-\Sigma_1 \geq P_e,
-$$
+For each parameter pair, several simulations are performed using the same set of randomly generated initial configurations. The results are averaged to assess the influence of the parameters on the model.
 
-then `n` becomes `1`. Otherwise, it remains unchanged.
-## Important Note
+The code produces heatmaps showing the average final proportions of:
 
-The code was primarily developed and tested using **Spyder**. The version
-available in this repository is provided for reproducibility and may be
-adapted to other Python environments.
+- Amazigh-associated states (states `0` and `1`);
+- French-associated states (states `0` and `2`).
 
-For the Béjaïa case study, the initial distribution of the four states is
-based on the following percentages:
+### 3. Temporal Evolution of the Linguistic States
+
+Another Python code investigates the temporal evolution of the model.
+
+It records the proportions of the four states at each iteration and computes their average over several independent simulations. This makes it possible to analyse how the four linguistic combinations evolve over time under different parameter settings.
+
+The code also generates temporal plots of the aggregated Amazigh-associated and French-associated proportions, as well as plots showing the individual evolution of the four states for selected parameter pairs.
+
+## Initial Configuration: Béjaïa Case Study
+
+For the Béjaïa case study, the initial distribution of the four states is based on the following percentages:
 
 | State | Percentage |
 |------:|-----------:|
@@ -96,11 +89,10 @@ based on the following percentages:
 | `2` | 22.62% |
 | `3` | 16.03% |
 
-These percentages represent the proportions of the four model states used
-to initialize the cellular automaton for the Béjaïa city case study.
+These percentages represent the proportions of the four model states used to initialize the cellular automaton for the Béjaïa city case study.
 
-## Pre-image Computation
+## Requirements and Environment
 
-This repository also contains code for computing and generating pre-images of finite patterns under the cellular automaton. Given a pattern, the algorithm searches for patterns whose image under the cellular automaton is equal to the specified pattern.
+The codes are written in Python and use NumPy and Matplotlib for numerical computations and visualisation.
 
-Whenever a pre-image exists, the corresponding pattern can be generated by the code. If no valid configuration satisfies the required local constraints, the code indicates that the pattern has no pre-image.
+The code was primarily developed and tested using **Spyder**. The versions available in this repository are provided for reproducibility and may be adapted to other Python environments.
